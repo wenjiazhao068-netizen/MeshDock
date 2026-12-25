@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+<link href="./style.css" rel="stylesheet"><title>MeshDock</title></head>
+<body>
+<header>
+<div id="brand"></div>
+<nav><button class="sel" id="work" data-i="box">工作台</button><button id="library" data-i="library">模型库</button></nav>
+<div class="sp"></div>
+<button id="guide" data-i="book" title="操作指南与资料库">使用指南</button><s></s>
+<button id="export" class="border" data-i="save">导出<i data-i="down"></i></button>
+<button class="primary" id="open" data-i="open">打开模型</button>
+</header>
+<main>
+<aside>
+<div id="filecard"><div class="fileicon" data-i="box"></div><div class="filename"><strong id="name">打开本地文件</strong><div id="desc"></div></div><button id="swap" title="切换模型" data-i="down"></button></div>
+<div id="tabs"><button data-tab="structure" class="sel" data-i="stack">结构</button><button data-tab="inspect" data-i="inspect">检查</button><button data-tab="notes" data-i="note">批注<b id="count"></b></button></div>
+<section id="side"></section>
+<div class="sidefoot"><button id="inbox" data-i="files" title="打开工作流收件夹">工作流收件夹</button><span>Inbox</span></div>
+</aside>
+<div id="stage">
+<canvas id="canvas"></canvas>
+<div id="labels"></div><div id="measure"></div><div id="pins"></div>
+<div id="sheet" hidden></div>
+<div id="tools">
+<button id="sidebar" class="tool" data-i="panel" title="收起或展开侧栏"></button>
+<div id="display" class="tools">
+<button data-mode="solid" data-i="box">实体</button><button data-mode="white" data-i="sphere">白模</button><button data-mode="wire" data-i="wire">线框</button><button data-mode="points" data-i="points">顶点</button><button data-mode="material" data-i="material">材质</button>
+</div><div class="sp"></div>
+<div class="tools"><button id="quad" data-i="quad">四视图</button><button id="draw" data-i="sheet">工程图</button></div>
+</div>
+<div id="printOverlay" hidden></div><div id="printHUD" hidden></div><div id="gizmo" title="点击坐标轴切换视角"></div>
+<div id="vert" class="tools">
+<button data-i="fit" title="聚焦选中部件或全部 (F)" id="fit"></button>
+<button data-i="home" title="复位视角 (H)" id="reset"></button>
+<button data-i="grid" title="显示网格 (G)" id="grid" class="sel"></button>
+<div></div>
+<button data-i="ruler" id="ruler" title="两点测距 (M)"></button>
+<button data-i="pin" id="pin" title="点选批注 (N)"></button><button data-i="area" id="area" title="框选批注 (B)"></button>
+<button data-i="camera" id="shot" title="导出当前视口 PNG"></button>
+</div>
+<div id="viewbar" class="tools">
+<button data-view="iso">等轴测</button><button data-view="front">正视</button><button data-view="right">右视</button><button data-view="top">俯视</button>
+</div>
+<div id="zooms" class="tools"><button data-i="minus" id="out" title="缩小"></button><button id="pct" title="复位缩放">100%</button><button data-i="plus" id="in" title="放大"></button></div>
+<div id="anim" hidden><button id="play" data-i="play" title="播放或暂停"></button><span id="animName"></span><input type="range" id="timeline" min="0" max="1000" value="0"><span id="frame"></span></div>
+<div id="selectbox" hidden></div><div id="hint" hidden></div>
+<div id="toast" hidden></div><div id="busy">正在打开本地模型…</div>
+</div></main>
+<footer><div id="status"><em></em>本地运行</div><div id="stats"></div><div class="sp"></div><span id="tip">左键旋转　右键平移　滚轮缩放</span><s></s><span>v0.3.1</span></footer>
+<div id="drop" hidden>松开以查看本地模型</div>
+<div id="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<script src="./bundle.js"></script></body></html>

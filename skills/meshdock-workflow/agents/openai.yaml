@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeshDock 工作流"
+  short_description: "通过本地模型工作台管理自然语言建模、版本批注、游戏与打印审核"
+  default_prompt: "使用 $meshdock-workflow，检查当前项目的最新版本和批注，执行到下一个审核节点。"
